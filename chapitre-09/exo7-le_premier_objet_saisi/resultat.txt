@@ -1,0 +1,12 @@
+PS C:\Users\bouet\ani-4087\chapitre-09\exo7-le_premier_objet_saisi> g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o main
+PS C:\Users\bouet\ani-4087\chapitre-09\exo7-le_premier_objet_saisi> cmd /c "main.exe < entree.txt"         
+1 LIBRE         
+2 TIENT 1 100 0 0
+3 TIENT 1 50 250 1
+4 TIENT 1 250 250 1
+5 LIBRE
+6 TIENT 2 400 0 1
+SAISIES 2
+RATEES 0
+OBJET 1 250 250 1
+OBJET 2 400 0 1

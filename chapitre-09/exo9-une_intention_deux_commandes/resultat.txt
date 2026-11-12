@@ -1,0 +1,19 @@
+PS C:\Users\bouet\ani-4087\chapitre-09\exo9-une_intention_deux_commandes> g++ -std=c++17 -Wall -Wextra -pedantic correspondance.cpp -o correspondance
+PS C:\Users\bouet\ani-4087\chapitre-09\exo9-une_intention_deux_commandes> cmd /c "correspondance.exe < entree.txt"                                   
+TABLE 1
+INACTIVE saisir_g
+1 -
+2 tirer
+3 saisir
+4 -
+5 menu
+6 -
+TABLE 2
+INACTIVE saisir_g
+1 -
+2 tirer
+3 saisir
+4 -
+5 menu
+6 -
+IDENTIQUES OUI

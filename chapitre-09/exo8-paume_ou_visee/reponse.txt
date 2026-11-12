@@ -1,0 +1,9 @@
+La distance : Les resltats montres que la paume et la visée sont séparées de 158 mm dans notre simulateur. 
+Cette distance vient du calcul entre leurs coordonnées.
+
+L'angle : L'angle entre les deux directions avant vaut 0 degré dans ce simulateur, car 
+les deux poses gardent l'orientation de la tête. Sur un vrai casque, les orientations 
+peuvent être différentes selon le calibrage du constructeur.
+
+Pour pointer : Il faut utiliser la visée pour pointer, car elle est calibrée pour rendre le pointage naturel. 
+La paume sert à tenir les objets.

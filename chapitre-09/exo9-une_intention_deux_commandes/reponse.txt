@@ -1,0 +1,8 @@
+Ce qui change : Sur un vrai casque, seule la table de correspondance entre les usages 
+et les commandes physiques doit changer. 
+
+Aucun nom de bouton : notre code principal utilise les noms d'actions et leurs usages. 
+Les commandes physiques sont uniquement présentes dans la table de correspondance.
+
+L'action inactive : Une action dont l'usage manque dans la table ne possède aucune commande liée. 
+Elle ne peut donc jamais produire d'appui. Il faut la journaliser pour signaler cette absence.

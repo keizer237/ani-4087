@@ -1,0 +1,9 @@
+Décalage ou tête : Le programme déplace le joueur en ajoutant un décalage au monde. La pose de la tête reste celle fournie par 
+le casque et n'est jamais modifiée.
+
+Ce que la tête casserait : Modifier directement la pose de la tête entrerait en conflit avec le 
+suivi du casque et fausserait la prédiction de pose utilisée pour l'affichage.
+
+Les diagonales : Avec x = 1 et y = 1, le déplacement diagonal vaut √2 fois le pas normal, soit 
+environ 1,414 fois plus vite. Pour éviter cela, il faut normaliser le vecteur de déplacement 
+avant de le multiplier par le pas.

@@ -1,0 +1,11 @@
+PS C:\Users\bouet\ani-4087\chapitre-09\exo6-la_vibration> g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o main
+PS C:\Users\bouet\ani-4087\chapitre-09\exo6-la_vibration> cmd /c "main.exe < entree.txt"                   
+1 60 200 100 BONNE
+2 20 100000 1 LONGUE
+3 100 80 DEFAUT BONNE
+4 0 MIN 120 MUETTE
+5 50 30 80 BREVE
+BONNES 2
+LONGUES 1
+MUETTES 1
+TEMPS 100310

@@ -1,0 +1,13 @@
+PS C:\Users\bouet\ani-4087\chapitre-09\exo2-les_deux_mains> g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o main
+PS C:\Users\bouet\ani-4087\chapitre-09\exo2-les_deux_mains> cmd /c "main.exe < entree.txt"                 
+tirer DROITE SOURIS_G
+saisir_g GAUCHE MAJ_G
+avancer GAUCHE FLECHES
+vibrer DROITE AUCUNE
+1 0 0 0,0 -
+2 1 0 0,1 -
+3 0 1 -1,0 -
+4 0 0 0,0 -
+DROITE 2
+GAUCHE 2
+TETE 1
