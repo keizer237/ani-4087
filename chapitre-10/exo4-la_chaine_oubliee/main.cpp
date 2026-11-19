@@ -25,53 +25,11 @@ int main()
     for (int numero = 1; numero <= n; numero++)
     {
         string commande;
-
         cin >> commande;
 
         cout << numero << " " << commande;
 
-        if (commande == "acquire" || commande == "release")
-        {
-            string oeil;
-            cin >> oeil;
-
-            cout << " " << oeil;
-
-            bool& empruntee =
-                (oeil == "G") ? emprunteeG : emprunteeD;
-
-            int& index =
-                (oeil == "G") ? indexG : indexD;
-
-            if (commande == "acquire")
-            {
-                if (empruntee)
-                {
-                    cout << " REFUSE\n";
-                    silencieux++;
-                }
-                else
-                {
-                    cout << " OK " << index << '\n';
-                    empruntee = true;
-                }
-            }
-            else
-            {
-                if (!empruntee)
-                {
-                    cout << " REFUSE\n";
-                    silencieux++;
-                }
-                else
-                {
-                    cout << " OK\n";
-                    empruntee = false;
-                    index = (index + 1) % k;
-                }
-            }
-        }
-        else if (commande == "wait")
+        if (commande == "wait")
         {
             if (trameOuverte)
             {
@@ -96,6 +54,51 @@ int main()
                 trameOuverte = true;
             }
         }
+        else if (commande == "acquire")
+        {
+            string oeil;
+            cin >> oeil;
+
+            bool &empruntee =
+                (oeil == "G") ? emprunteeG : emprunteeD;
+
+            int &index =
+                (oeil == "G") ? indexG : indexD;
+
+            if (empruntee)
+            {
+                cout << " REFUSE\n";
+                silencieux++;
+            }
+            else
+            {
+                cout << " OK " << index << '\n';
+                empruntee = true;
+            }
+        }
+        else if (commande == "release")
+        {
+            string oeil;
+            cin >> oeil;
+
+            bool &empruntee =
+                (oeil == "G") ? emprunteeG : emprunteeD;
+
+            int &index =
+                (oeil == "G") ? indexG : indexD;
+
+            if (!empruntee)
+            {
+                cout << " REFUSE\n";
+                silencieux++;
+            }
+            else
+            {
+                cout << " OK\n";
+                empruntee = false;
+                index = (index + 1) % k;
+            }
+        }
         else if (commande == "end")
         {
             string premier;
@@ -103,28 +106,21 @@ int main()
 
             if (!trameOuverte)
             {
-                cout << " AUCUNE REFUSE\n";
+                cout << " REFUSE AUCUNE\n";
                 journal++;
                 continue;
             }
 
-            bool projectionNulle = (premier == "-");
-
-            int g = 0;
-            int d = 0;
-
-            if (!projectionNulle)
-            {
-                g = stoi(premier);
-                cin >> d;
-            }
-
-            if (projectionNulle)
+            if (premier == "-")
             {
                 cout << " OK\n";
                 trameOuverte = false;
                 continue;
             }
+
+            int g = stoi(premier);
+            int d;
+            cin >> d;
 
             if (g == 1 && emprunteeG)
             {
