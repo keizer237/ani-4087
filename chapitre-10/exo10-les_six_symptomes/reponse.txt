@@ -1,0 +1,3 @@
+Ce que le simulateur dit : Il signale une fin de trame absente ou conditionnelle, ainsi qu'une chaîne manquante dans la projection. Dans la sortie, il signale les applications 2, 3 et 4.
+Ce qu'il tait : Il ne détecte pas une pose relue trop tard, un mauvais instant ou un mauvais espace, car il ne réalise pas la reprojection du casque.
+Plus sévère : Un simulateur doit révéler les erreurs avant l'essai sur le casque. Par exemple, l'application 6 présente DE_TRAVERS et DECALE alors que le simulateur reste muet.

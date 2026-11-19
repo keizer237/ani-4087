@@ -1,0 +1,3 @@
+Négligeable : Les écarts de position et d'angle restent faibles sur la plupart des images. La moyenne permet de mesurer le mouvement entre le rendu et la fin de trame.
+Seuil : Avec d = 11 ms, un degré correspond à 1000 millièmes. La vitesse seuil est 1000 / 11 = 90,90 degrés par seconde.
+Ce que corrige le compositeur : Il corrige l'écart entre la pose qui a servi au rendu et la pose réelle à l'affichage, grâce à la pose du rendu fournie dans la couche.

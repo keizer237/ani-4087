@@ -1,0 +1,3 @@
+Le chemin fautif : Les chemins C et R sautent l'appel End écrit en bas de boucle. La trame reste ouverte et l'attente suivante est refusée.
+Pourquoi le destructeur : Le destructeur de GardeTrame appelle End à la sortie du bloc, même lorsqu'un continue ou un return quitte le chemin normal.
+Le return : Sans garde, return laisse la trame ouverte. Avec garde, la destruction de l'objet termine la trame avant la sortie de la fonction.
