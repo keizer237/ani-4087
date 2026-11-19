@@ -1,85 +1,178 @@
 #include <iostream>
 #include <string>
+
 using namespace std;
 
-int main() {
-    int k, n;
+int main()
+{
+    int k;
+    int n;
+
     cin >> k >> n;
-    int indexG = 0, indexD = 0;
-    bool priseG = false, priseD = false, ouverte = false;
-    int journal = 0, avertissements = 0, silencieux = 0;
-    for (int i = 1; i <= n; ++i) {
-        string op, oeil;
-        cin >> op;
-        if (op == "wait") {
-            if (ouverte) {
-                cout << i << " wait REFUSE\n";
-                ++journal;
-            } else cout << i << " wait OK\n";
-        } else if (op == "begin") {
-            if (ouverte) {
-                cout << i << " begin REFUSE\n";
-                ++journal;
-            } else {
-                ouverte = true;
-                cout << i << " begin OK\n";
-            }
-        } else if (op == "acquire") {
+
+    bool trameOuverte = false;
+
+    int indexG = 0;
+    int indexD = 0;
+
+    bool emprunteeG = false;
+    bool emprunteeD = false;
+
+    int journal = 0;
+    int avertissements = 0;
+    int silencieux = 0;
+
+    for (int numero = 1; numero <= n; numero++)
+    {
+        string commande;
+
+        cin >> commande;
+
+        cout << numero << " " << commande;
+
+        if (commande == "acquire" || commande == "release")
+        {
+            string oeil;
             cin >> oeil;
-            bool &prise = oeil == "G" ? priseG : priseD;
-            int index = oeil == "G" ? indexG : indexD;
-            if (prise) ++silencieux;
-            else {
-                prise = true;
-                cout << i << " acquire " << oeil << " OK " << index << "\n";
-            }
-        } else if (op == "release") {
-            cin >> oeil;
-            bool &prise = oeil == "G" ? priseG : priseD;
-            int &index = oeil == "G" ? indexG : indexD;
-            if (!prise) ++silencieux;
-            else {
-                prise = false;
-                index = (index + 1) % k;
-                cout << i << " release " << oeil << " OK\n";
-            }
-        } else if (op == "end") {
-            string g;
-            cin >> g;
-            if (g == "-") {
-                if (!ouverte) {
-                    cout << i << " end REFUSE AUCUNE\n";
-                    ++journal;
-                } else {
-                    ouverte = false;
-                    cout << i << " end OK\n";
+
+            cout << " " << oeil;
+
+            bool& empruntee =
+                (oeil == "G") ? emprunteeG : emprunteeD;
+
+            int& index =
+                (oeil == "G") ? indexG : indexD;
+
+            if (commande == "acquire")
+            {
+                if (empruntee)
+                {
+                    cout << " REFUSE\n";
+                    silencieux++;
                 }
-            } else {
-                int d;
-                cin >> d;
-                if (!ouverte) {
-                    cout << i << " end REFUSE AUCUNE\n";
-                    ++journal;
-                } else {
-                    string refuse;
-                    if (stoi(g) && priseG) refuse = "G";
-                    else if (d && priseD) refuse = "D";
-                    ouverte = false;
-                    if (!refuse.empty()) {
-                        cout << i << " end REFUSE ACQUISE " << refuse << "\n";
-                        ++journal;
-                    } else {
-                        string avert;
-                        if (stoi(g) && !priseG) { avert += "G"; ++avertissements; }
-                        if (d && !priseD) { if (!avert.empty()) avert += " "; avert += "D"; ++avertissements; }
-                        cout << i << " end OK";
-                        if (!avert.empty()) cout << " AVERT " << avert;
-                        cout << "\n";
-                    }
+                else
+                {
+                    cout << " OK " << index << '\n';
+                    empruntee = true;
+                }
+            }
+            else
+            {
+                if (!empruntee)
+                {
+                    cout << " REFUSE\n";
+                    silencieux++;
+                }
+                else
+                {
+                    cout << " OK\n";
+                    empruntee = false;
+                    index = (index + 1) % k;
                 }
             }
         }
+        else if (commande == "wait")
+        {
+            if (trameOuverte)
+            {
+                cout << " REFUSE\n";
+                journal++;
+            }
+            else
+            {
+                cout << " OK\n";
+            }
+        }
+        else if (commande == "begin")
+        {
+            if (trameOuverte)
+            {
+                cout << " REFUSE\n";
+                journal++;
+            }
+            else
+            {
+                cout << " OK\n";
+                trameOuverte = true;
+            }
+        }
+        else if (commande == "end")
+        {
+            string premier;
+            cin >> premier;
+
+            if (!trameOuverte)
+            {
+                cout << " AUCUNE REFUSE\n";
+                journal++;
+                continue;
+            }
+
+            bool projectionNulle = (premier == "-");
+
+            int g = 0;
+            int d = 0;
+
+            if (!projectionNulle)
+            {
+                g = stoi(premier);
+                cin >> d;
+            }
+
+            if (projectionNulle)
+            {
+                cout << " OK\n";
+                trameOuverte = false;
+                continue;
+            }
+
+            if (g == 1 && emprunteeG)
+            {
+                cout << " REFUSE ACQUISE G\n";
+                journal++;
+                trameOuverte = false;
+                continue;
+            }
+
+            if (d == 1 && emprunteeD)
+            {
+                cout << " REFUSE ACQUISE D\n";
+                journal++;
+                trameOuverte = false;
+                continue;
+            }
+
+            cout << " OK";
+
+            bool avertG = (g == 0);
+            bool avertD = (d == 0);
+
+            if (avertG || avertD)
+            {
+                cout << " AVERT";
+
+                if (avertG)
+                {
+                    cout << " G";
+                    avertissements++;
+                }
+
+                if (avertD)
+                {
+                    cout << " D";
+                    avertissements++;
+                }
+            }
+
+            cout << '\n';
+
+            trameOuverte = false;
+        }
     }
-    cout << "JOURNAL " << journal << "\nAVERTISSEMENTS " << avertissements
-         << "\nSILENCIEUX " << silencieux << "\n";
+
+    cout << "JOURNAL " << journal << '\n';
+    cout << "AVERTISSEMENTS " << avertissements << '\n';
+    cout << "SILENCIEUX " << silencieux << '\n';
+
+    return 0;
 }
