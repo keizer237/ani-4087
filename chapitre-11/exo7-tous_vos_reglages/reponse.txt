@@ -1,0 +1,10 @@
+Le réglage fantôme : la personne qui règle depthZeroToOne croit changer la façon dont le moteur gère la profondeur. En vrai, le réglage est déclaré 
+avec une valeur de départ, mais personne ne le lit : il n'a aucune ligne LIT. On peut le changer autant qu'on veut, rien ne se passe, et on ne reçoit aucun message.
+
+La lecture cachée : openXrLoaderPath est lu par le backend directement dans la variable d'environnement NK_XR_OPENXR_LOADER, sans passer par le 
+champ. Si un menu pose le champ, le backend ne le regarde pas : il utilise la variable, ou rien. La personne croit avoir changé le loader, et le programme fait autre chose. Le réglage est classé CACHE, comme shotFrame.
+
+Le menu : une personne avec un casque sur la tête pourrait changer 5 réglages sur 9 : renderScale, halfRate, submitDepthLayer, listExtensions et displayHz. 
+Pour les 4 autres, il faut corriger le code. Pour depthZeroToOne, il faut qu'un backend le lise, sinon on le supprime. 
+Pour syncCopyDiagnostic, il faut que l'application ou la fonction des variables d'environnement puisse le poser. 
+Pour openXrLoaderPath et shotFrame, il faut que le fichier lise le champ, et non la variable : la variable ne servirait plus qu'à remplir le champ, à un seul endroit.

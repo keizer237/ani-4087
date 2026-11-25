@@ -1,0 +1,7 @@
+Ce qui varie : si l'instant venait de l'horloge, il changerait à chaque exécution. L'heure de départ n'est jamais la même, et même comptée 
+depuis la première image, le rythme varie un peu d'une image à l'autre.
+Le remède : mon test ne lit jamais l'heure. L'instant de l'image t vaut t multiplié par la période, soit 11111111 ns à 90 Hz : 11111111 pour la 
+première image, 22222222 pour la deuxième, et ainsi de suite. La pose de la tête est scriptée aussi : position de départ, pas de lacet et pas en x donnés. 
+
+La preuve : on lance le même test, avec la même tête scriptée et la même horloge scriptée, sur les deux backends, et on compare les deux fichiers. 
+Si les positions des deux yeux et les instants sont égaux ligne par ligne, les deux backends calculent la même chose. Si une ligne diffère, c'est la première ligne différente qui montre où les deux se séparent.
