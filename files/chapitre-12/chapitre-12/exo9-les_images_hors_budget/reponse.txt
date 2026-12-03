@@ -1,0 +1,5 @@
+La moyenne : la moyenne est de 10650 us, sous le budget de 11100 us. Un rapport qui ne donnerait que la moyenne aurait conclu que tout va bien. Pourtant 6 images sur 24 dépassent le budget, soit 250 pour mille, un quart des images. Le maximum est de 14800 us, 3700 us au-dessus du budget. Dans un casque, chaque image hors budget se voit.
+
+Réparties ou groupées : elles sont groupées. La plus longue série fait 5 images de suite, de l'image 15 à l'image 19 : 12400, 13900, 14800, 12100 et 11600 us. Il y a aussi une image seule, la 24, à 11200 us. Les autres images sont bien dans le budget : la médiane est de 10050 us.
+
+Une cause possible : les temps montent vite puis redescendent pendant 5 images, comme si quelque chose durait un moment. Cela peut être le chargement d'une ressource, la compilation d'un shader, ou une tâche du système qui prend du temps pendant quelques images. Une cause répartie sur toutes les images donnerait des dépassements éparpillés, pas une série.

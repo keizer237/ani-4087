@@ -1,0 +1,6 @@
+Première mesure : dans vsync_active, le temps de la carte est de 2100 us et celui du processeur de 2600 us : les deux sont petits. 
+Mais l'intervalle entre deux images est de 16666 us, soit une cadence de 60 images par seconde. Personne ne travaille pendant la plus grande partie de ce temps : le programme attend. La cadence est plafonnée à 60, la fréquence de l'écran, ce qui trahit la synchronisation verticale.
+
+Seconde mesure : dans vsync_coupee, le travail est le même (2100 us pour la carte, 2600 us pour le processeur), mais l'intervalle tombe à 2750 us, soit 363 images par seconde. Rien n'a été optimisé : on a seulement arrêté d'attendre l'écran. Le verdict passe de ATTENTE à DANS_LE_BUDGET.
+
+L'optimiseur pressé : en voyant seulement 60 images par seconde, il aurait conclu que le programme est trop lent. Il aurait réduit le nombre d'ordres, baissé la résolution ou coupé des effets. Rien n'aurait changé, parce que la carte et le processeur ne travaillent que 2 à 3 ms par image : le temps perdu n'est pas du travail, c'est de l'attente. On n'optimise pas un programme qui attend.

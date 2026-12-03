@@ -1,0 +1,7 @@
+Le classement : le poste le plus cher est post_traitement, avec 1140 us. Ensuite viennent ombres (410), textures (230) et brouillard (30). 
+Le total des coûts est 590 us, et le reste est 5530 us : sur 6120 us, la plus grande partie n'est touchée par aucun interrupteur.
+
+La surprise : l'instanciation a un coût négatif, -1220 us. Quand on la coupe, le temps de la carte monte de 6120 à 7340 us. 
+Ce n'est pas une erreur de mesure : l'instanciation fait gagner du temps. Sans elle, chaque objet part dans son propre ordre de dessin, il y a beaucoup plus d'ordres, et la carte met plus de temps.
+
+Ce qui dépend des pixels : c'est surtout post_traitement qui grossirait si on montait la résolution, parce qu'un effet écran se calcule pour chaque pixel de l'image. Le brouillard aussi sans doute, mais il ne coûte que 30 us. Les ombres et l'instanciation dépendent plutôt de ce qu'on dessine, pas du nombre de pixels.
